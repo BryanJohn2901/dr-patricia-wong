@@ -1,0 +1,717 @@
+/* Dra. Patrícia Wong, Médica Veterinária — v2 "A página esquenta" (sites-incriveis).
+ * Paleta: frio #DDE8EE/#1B2733 → quente #FFEBCB/#3A2516 · noite quente #2A1B14 · acento rosa-coração #C63D47 (no escuro: #F2A8A0)
+ * Tipos:  Fredoka (títulos) + Nunito Sans (texto). Fundo da página = temperatura da rolagem (pagina.js). */
+:root {
+    /* A PÁGINA ESQUENTA: --tp (porcentagem) e --tn (0 a 1) vão de frio (0) a quente (1) com a rolagem; pagina.js controla */
+    --tp: 100%; --tn: 1;
+    --nevoa: color-mix(in srgb, #FFEBCB var(--tp), #DDE8EE);
+    --tinta: color-mix(in srgb, #3A2516 var(--tp), #1B2733);
+    --salvia: color-mix(in srgb, #FFF6E6 var(--tp), #EEF3F6);
+    --pinho: #2A1B14;
+    --acento: #C63D47; --acento-escuro: #A92F39; --acento-claro: #F2A8A0;
+    --linha: color-mix(in srgb, currentColor 16%, transparent);
+    --suave: color-mix(in srgb, currentColor 74%, transparent);
+    --serif: 'Fredoka', 'Trebuchet MS', sans-serif;
+    --sans: 'Nunito Sans', system-ui, sans-serif;
+    --topo: 72px;
+    --margem: clamp(20px, 5vw, 72px);
+}
+html { scroll-padding-top: var(--topo); background: var(--nevoa); }
+body { margin: 0; background: var(--nevoa); color: var(--tinta); font: 400 18px/1.6 var(--sans); -webkit-font-smoothing: antialiased; overflow-x: clip; }
+@media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+:focus-visible { outline: 3px solid var(--acento); outline-offset: 3px; border-radius: 4px; }
+::selection { background: var(--acento-claro); color: var(--tinta); }
+h1, h2, h3 { font-weight: 600; margin: 0; }
+p { margin: 0; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.pular { position: fixed; left: 16px; top: -60px; z-index: 200; background: #fff; color: var(--tinta); padding: 8px 16px; border-radius: 8px; }
+.pular:focus { top: 16px; }
+
+.rotulo { font-size: 13px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--acento-escuro); }
+.convite .rotulo { color: var(--acento-claro); }
+.leitura { max-width: 34em; color: var(--suave); }
+h2 { font-family: var(--serif); font-size: clamp(32px, 4.4vw, 56px); line-height: 1.1; letter-spacing: -.01em; }
+
+/* ---------- botões ---------- */
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 52px; padding: 0 28px; border-radius: 999px; font-weight: 600; font-size: 17px; text-decoration: none; transition: transform .25s, background-color .25s, color .25s; }
+.btn:hover { transform: translateY(-2px); }
+.btn--cheio { background: var(--acento); color: #fff; }
+.btn--cheio:hover { background: var(--acento-escuro); }
+.btn--claro { background: var(--nevoa); color: var(--pinho); }
+.btn--linha { border: 1.5px solid currentColor; color: inherit; }
+.btn--linha-clara { border: 1.5px solid color-mix(in srgb, currentColor 45%, transparent); color: inherit; }
+.btn--linha-clara:hover { background: color-mix(in srgb, currentColor 10%, transparent); }
+.ico { width: 20px; height: 20px; flex-shrink: 0; }
+.link-wa { display: inline-flex; align-items: center; gap: 8px; font-weight: 600; color: var(--acento-escuro); text-decoration: none; }
+.link-wa:hover { text-decoration: underline; text-underline-offset: 4px; }
+
+/* ---------- cabeçalho ---------- */
+#header { position: fixed; inset: 0 0 auto; z-index: 60; transition: background-color .3s, box-shadow .3s; }
+#header.scrolled { background: color-mix(in srgb, var(--nevoa) 92%, transparent); backdrop-filter: blur(12px); box-shadow: 0 1px 0 rgba(58,37,22,.08); }
+.topo { display: flex; align-items: center; gap: 24px; height: var(--topo); padding: 0 var(--margem); color: var(--tinta); }
+.marca { display: flex; align-items: center; gap: 12px; color: inherit; text-decoration: none; font-family: var(--serif); font-size: 17px; line-height: 1.15; }
+.marca small { display: block; font: 600 11px/1.4 var(--sans); letter-spacing: .16em; text-transform: uppercase; color: var(--acento-escuro); }
+.marca__selo { width: 44px; height: 38px; flex-shrink: 0; display: block; }
+.marca__selo svg { width: 100%; height: 100%; display: block; }
+.btn--topo { display: none; min-height: 44px; padding: 0 20px; font-size: 15px; margin-left: auto; }
+/* hambúrguer: só o ícone, sem fundo; o destaque vem do tamanho e da espessura das barras */
+.menu-btn { margin-left: auto; flex-shrink: 0; display: grid; place-content: center; width: 52px; height: 52px; padding: 0; border: 0; background: transparent; color: var(--pinho); cursor: pointer; }
+@media (min-width: 640px) { .btn--topo + .menu-btn { margin-left: 8px; } }
+.menu-btn__barras { display: grid; gap: 6px; width: 38px; }
+.menu-btn__barras i { display: block; height: 5px; border-radius: 5px; background: currentColor; transition: background-color .25s; }
+.menu-btn:hover { color: var(--acento); }
+@media (prefers-reduced-motion: reduce) { .menu-btn__barras i { transition: none; } }
+@media (min-width: 640px) { .btn--topo { display: inline-flex; } }
+
+/* ---------- menu lateral ---------- */
+.gaveta { position: fixed; inset: 0; z-index: 100; pointer-events: none; }
+.menu-aberto .gaveta { pointer-events: auto; }
+.gaveta__fundo { position: absolute; inset: 0; border: 0; padding: 0; background: rgba(42,27,20,.42); opacity: 0; transition: opacity .35s; cursor: pointer; }
+.menu-aberto .gaveta__fundo { opacity: 1; }
+.gaveta__painel { position: absolute; top: 0; right: 0; height: 100%; width: min(420px, 88vw); box-sizing: border-box; overflow-y: auto; display: flex; flex-direction: column; gap: 24px; padding: 20px 32px 32px; background: var(--nevoa); color: var(--tinta); box-shadow: -24px 0 60px rgba(42,27,20,.18); transform: translateX(100%); transition: transform .45s cubic-bezier(.22,1,.36,1); }
+.menu-aberto .gaveta__painel { transform: none; }
+.gaveta__topo { display: flex; justify-content: space-between; align-items: center; }
+.gaveta__fechar { position: relative; width: 48px; height: 48px; margin-right: -12px; border: 0; border-radius: 50%; background: transparent; cursor: pointer; }
+.gaveta__fechar:hover { background: color-mix(in srgb, var(--acento) 10%, transparent); }
+.gaveta__fechar span { position: absolute; left: 13px; top: 23px; width: 22px; height: 2px; background: var(--tinta); border-radius: 2px; transform: rotate(45deg); }
+.gaveta__fechar span + span { transform: rotate(-45deg); }
+.gaveta__links { display: grid; }
+.gaveta__links a { font-family: var(--serif); font-size: 28px; line-height: 1.2; color: var(--tinta); text-decoration: none; padding: 12px 0; border-bottom: 1px solid rgba(58,37,22,.08); transition: color .2s, padding-left .25s; }
+.gaveta__links a:hover, .gaveta__links a.nav-link-active { color: var(--acento-escuro); padding-left: 8px; }
+.gaveta__info { margin-top: auto; display: grid; gap: 6px; font-size: 15px; color: var(--suave); }
+.gaveta__info a { font-weight: 600; font-size: 18px; color: var(--tinta); text-decoration: none; }
+.menu-aberto { overflow: hidden; }
+@media (prefers-reduced-motion: reduce) { .gaveta__painel, .gaveta__fundo { transition: none; } }
+
+/* ---------- cenas ---------- */
+.cena { padding: 104px var(--margem); }
+.dest { color: var(--acento-escuro); }
+.frio { filter: saturate(calc(.55 + .45 * var(--tn))) hue-rotate(calc((1 - var(--tn)) * -14deg)) brightness(calc(.94 + .06 * var(--tn))); }
+html.quente .frio { filter: none; }
+
+/* CENA 1 · Chegada */
+.chegada { position: relative; isolation: isolate; overflow: hidden; min-height: 100svh; box-sizing: border-box; display: grid; align-content: center; gap: 56px; padding-top: calc(var(--topo) + 40px); }
+.chegada__fundo { position: absolute; inset: -8% 0; z-index: -2; }
+.chegada__fundo img { width: 100%; height: 100%; object-fit: cover; }
+.chegada__veu { position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, color-mix(in srgb, var(--nevoa) 92%, transparent) 0%, color-mix(in srgb, var(--nevoa) 70%, transparent) 45%, transparent 68%); }
+@media (max-width: 959px) { .chegada { align-content: start; } .chegada__fundo img { object-position: 60% bottom; } }
+@media (min-width: 960px) {
+    .chegada__veu { background: linear-gradient(90deg, color-mix(in srgb, var(--nevoa) 97%, transparent) 0%, color-mix(in srgb, var(--nevoa) 92%, transparent) 38%, color-mix(in srgb, var(--nevoa) 50%, transparent) 62%, transparent 86%); }
+    .chegada__texto { max-width: 58%; }
+}
+.chegada h1 { margin-top: 24px; font-size: clamp(44px, 7vw, 98px); line-height: 1.02; letter-spacing: -.01em; max-width: 9.5em; }
+.chegada__sub { margin-top: 24px; max-width: 30em; font-size: clamp(18px, 1.5vw, 20px); }
+.acoes { display: flex; flex-wrap: wrap; align-items: center; gap: 16px 32px; margin-top: 40px; }
+.acoes--centro { justify-content: center; }
+.nota { display: flex; align-items: center; gap: 12px; color: inherit; text-decoration: none; font-weight: 700; font-size: 15px; line-height: 1.25; }
+.nota small { font-weight: 400; font-size: 15px; }
+.nota__num { font-family: var(--serif); font-size: 40px; font-weight: 600; color: var(--acento-escuro); }
+
+/* CENA 2 · Por que em casa */
+.porque { display: grid; gap: 48px; }
+.porque__cab { display: grid; gap: 20px; max-width: 760px; }
+.estresses { list-style: none; margin: 0; padding: 0; display: grid; border-top: 1px solid var(--linha); }
+.estresses li { padding: 22px 0; border-bottom: 1px solid var(--linha); font-family: var(--serif); font-weight: 600; font-size: clamp(30px, 5vw, 64px); line-height: 1.05; }
+.estresses li:nth-child(even) { text-align: right; }
+.estresses small { display: block; margin-top: 6px; font: 400 17px/1.4 var(--sans); color: var(--suave); }
+.porque__fim { max-width: 34em; font-size: 20px; padding-left: 24px; border-left: 4px solid var(--acento); }
+@media (min-width: 900px) { .porque { grid-template-columns: .9fr 1.1fr; column-gap: 80px; align-items: start; } .porque__cab { position: sticky; top: calc(var(--topo) + 32px); } .porque__fim { grid-column: 1 / -1; margin-left: auto; } }
+
+/* CENA 3 · Quem cuida */
+.quem { display: grid; gap: 48px; align-items: center; }
+.quem__fotos { position: relative; justify-self: center; width: min(100%, 460px); padding-bottom: 12%; }
+.quem__fotos img { display: block; border-radius: 28px; object-fit: cover; box-shadow: 0 24px 60px rgba(58,37,22,.2); }
+.quem__fotos .quem__a { width: 100%; aspect-ratio: 549 / 484; }
+.quem__fotos .quem__b { position: absolute; right: -6%; bottom: 0; width: 46%; aspect-ratio: 409 / 456; border: 6px solid var(--nevoa); }
+.quem__texto { display: grid; gap: 20px; max-width: 620px; }
+.credenciais { list-style: none; margin: 8px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 10px; }
+.credenciais li { padding: 8px 16px; border-radius: 999px; background: var(--salvia); font-size: 15px; font-weight: 700; }
+@media (min-width: 900px) { .quem { grid-template-columns: .9fr 1.1fr; gap: 88px; } }
+
+/* CENA 4 · PICO · A casa */
+.pico .fx-palco { overflow: hidden; background: #BED0DA; }
+.pico__svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.pico__svg .c-fill { transition: none; }
+.pico__titulo { position: absolute; z-index: 2; top: calc(var(--topo) + 20px); left: var(--margem); right: calc(var(--margem) + clamp(124px, 17vw, 230px)); display: grid; gap: 8px; pointer-events: none; }
+.pico__titulo h2 { font-size: clamp(30px, 4.6vw, 64px); color: #1B2733; text-shadow: 0 1px 0 rgba(255,255,255,.5); }
+.pico__titulo .rotulo { color: #24505F; }
+.legendas { position: absolute; z-index: 2; left: var(--margem); bottom: clamp(28px, 6vh, 64px); width: min(560px, calc(100% - 2 * var(--margem))); display: grid; }
+.leg { grid-area: 1 / 1; padding: 22px 28px; border-radius: 28px 28px 28px 8px; background: rgba(255,255,255,.92); color: #1B2733; font-family: var(--serif); font-weight: 600; font-size: clamp(22px, 2.6vw, 34px); line-height: 1.2; box-shadow: 0 14px 40px rgba(27,39,51,.22); }
+.leg small { display: block; margin-top: 8px; font: 400 16px/1.45 var(--sans); color: #43525F; }
+.leg--quente { background: #FFF6E6; color: #3A2516; }
+.leg--quente small { color: #6A4A33; }
+.pagina-viva .leg { opacity: 0; transform: translateY(18px); transition: opacity .5s, transform .6s cubic-bezier(.22,1,.36,1); }
+.pagina-viva .leg.ativa { opacity: 1; transform: none; }
+.pico__dra { position: absolute; z-index: 2; right: var(--margem); top: calc(var(--topo) + 28px); width: clamp(110px, 15vw, 210px); margin: 0; padding: 8px 8px 12px; background: #fff; border-radius: 14px; box-shadow: 0 16px 40px rgba(58,37,22,.28); transform: rotate(4deg); font-size: 13px; font-weight: 700; color: #3A2516; text-align: center; }
+.pico__dra img { display: block; width: 100%; aspect-ratio: 1; object-fit: cover; object-position: top; border-radius: 8px; margin-bottom: 6px; }
+.pagina-viva .pico__dra { opacity: 0; transform: rotate(4deg) translateY(24px); transition: opacity .6s, transform .7s cubic-bezier(.22,1,.36,1); }
+.pagina-viva .pico__dra.ativa { opacity: 1; transform: rotate(4deg); }
+@keyframes tremor { 0%, 100% { transform: translate(0, 0); } 25% { transform: translate(-2px, 1px); } 50% { transform: translate(2px, -1px); } 75% { transform: translate(-1px, -1px); } }
+@keyframes abana { 0%, 100% { transform: rotate(-16deg); } 50% { transform: rotate(18deg); } }
+.cao-tremor { animation: tremor .22s linear infinite; }
+.cao-rabo { transform-box: view-box; transform-origin: 925px 470px; animation: abana .38s ease-in-out infinite; }
+.fx-reduzido .cao-tremor, .fx-reduzido .cao-rabo { animation: none; }
+.fx-reduzido .legendas { position: static; width: auto; margin: 0 var(--margem); padding: 24px 0 0; gap: 16px; }
+.fx-reduzido .leg { grid-area: auto; }
+.fx-reduzido .pico .fx-palco { display: block; min-height: 0; height: auto; padding-bottom: 40px; }
+.fx-reduzido .pico__svg { position: relative; height: 56vh; }
+.fx-reduzido .pico__titulo { position: static; padding: calc(var(--topo) + 20px) var(--margem) 16px; background: #BED0DA; }
+.fx-reduzido .pico__dra { position: static; margin: 24px var(--margem) 0; width: 180px; }
+
+/* CENA 5 · Prova */
+.prova { display: grid; gap: 56px; }
+.prova__cab { display: grid; gap: 16px; max-width: 700px; }
+.prova__nota { display: flex; align-items: center; gap: 16px; }
+.prova__cinco { font-family: var(--serif); font-weight: 600; font-size: clamp(56px, 8vw, 96px); line-height: 1; color: var(--acento-escuro); }
+.estrelas { display: flex; gap: 4px; }
+.estrela { width: clamp(22px, 2.4vw, 30px); height: auto; fill: #E9A22B; }
+.balao { position: relative; margin: 0; padding: 28px 32px; border-radius: 28px; background: #fff; box-shadow: 0 10px 34px rgba(58,37,22,.1), inset 0 0 0 1px rgba(58,37,22,.06); }
+.balao::after { content: ''; position: absolute; left: 36px; bottom: -14px; width: 28px; height: 28px; background: #fff; transform: rotate(45deg); border-radius: 0 0 8px 0; box-shadow: 4px 4px 8px rgba(58,37,22,.05); }
+.balao blockquote { margin: 0; font-size: clamp(18px, 1.8vw, 22px); line-height: 1.5; }
+.balao figcaption { margin-top: 14px; font-weight: 700; color: var(--acento-escuro); }
+.baloes { display: grid; gap: 40px; align-content: start; }
+.mosaico { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; align-content: start; }
+.mosaico figure { margin: 0; border-radius: 22px; overflow: hidden; aspect-ratio: 4 / 5; box-shadow: 0 10px 30px rgba(58,37,22,.18); }
+.mosaico img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.prova__legenda { grid-column: 1 / -1; font-size: 14px; color: var(--suave); margin-top: -8px; }
+@media (min-width: 900px) {
+    .prova__corpo { display: grid; grid-template-columns: 1.1fr .9fr; gap: 72px; align-items: start; }
+    .baloes .balao:nth-child(even) { margin-left: 48px; }
+    .mosaico figure:nth-child(2), .mosaico figure:nth-child(5) { transform: translateY(36px); }
+    .mosaico figure:nth-child(1) { transform: rotate(-2deg); }
+    .mosaico figure:nth-child(3) { transform: rotate(2deg); }
+}
+.prova__corpo { display: grid; gap: 40px; }
+@media (min-width: 900px) { .prova__corpo { gap: 72px; } }
+
+/* CENA 6 · Serviços (trilho) */
+.servicos__palco { width: 100%; display: grid; grid-template-columns: minmax(0, 1fr); gap: 40px; padding-top: var(--topo); }
+.servicos__cab { padding: 0 var(--margem); display: grid; gap: 16px; }
+.trilho { min-width: 0; gap: 20px; padding-left: var(--margem); width: 100%; box-sizing: border-box; }
+.serv { flex: 0 0 auto; width: clamp(280px, 32vw, 460px); box-sizing: border-box; display: flex; flex-direction: column; overflow: hidden; border-radius: 28px; background: #fff; box-shadow: 0 10px 30px rgba(58,37,22,.1), inset 0 0 0 1px rgba(58,37,22,.06); }
+.serv img { width: 100%; aspect-ratio: 10 / 7; height: auto; object-fit: cover; }
+.serv__corpo { flex: 1; display: flex; flex-direction: column; gap: 12px; padding: 22px 26px 26px; }
+.serv h3 { font-size: 24px; line-height: 1.15; }
+.serv p { flex: 1; color: #5A4636; font-size: 16.5px; }
+.serv--destaque { background: var(--acento); color: #fff; box-shadow: none; }
+.serv--destaque p { color: rgba(255,255,255,.9); }
+.serv--destaque .link-wa { color: #fff; }
+.serv__tag { align-self: flex-start; padding: 4px 12px; border-radius: 999px; background: rgba(255,255,255,.22); font-size: 12px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; }
+.fx-reduzido .servicos .fx-palco { padding-block: 104px; }
+.fx-reduzido .trilho { padding-right: var(--margem); }
+
+/* CENA 7 · Viagem e região */
+.viagem { display: grid; gap: 48px; align-items: center; }
+.viagem__foto { margin: 0; border-radius: 28px; overflow: hidden; aspect-ratio: 4 / 3; }
+.viagem__foto img { width: 100%; height: 115%; margin-top: -7.5%; object-fit: cover; }
+.viagem__texto { display: grid; gap: 24px; justify-items: start; }
+.checklist { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; }
+.checklist li { position: relative; padding-left: 38px; }
+.checklist li::before { content: ''; position: absolute; left: 0; top: 4px; width: 22px; height: 22px; border-radius: 50%; background: var(--acento); }
+.checklist li::after { content: ''; position: absolute; left: 7px; top: 9px; width: 8px; height: 4.5px; border-left: 2.5px solid #fff; border-bottom: 2.5px solid #fff; transform: rotate(-45deg); }
+@media (min-width: 900px) { .viagem { grid-template-columns: 1.05fr .95fr; gap: 80px; } }
+.onde { display: grid; gap: 40px; }
+.onde__cab { display: grid; gap: 20px; max-width: 760px; }
+.bairros { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 10px; }
+.bairros li { padding: 10px 20px; border-radius: 999px; background: #fff; box-shadow: inset 0 0 0 1px rgba(58,37,22,.12); font-weight: 700; }
+.onde__rodape { display: grid; gap: 20px; justify-items: start; }
+.pagamento { display: flex; flex-wrap: wrap; gap: 8px 24px; font-weight: 700; color: var(--suave); }
+.pagamento span { display: inline-flex; align-items: center; gap: 8px; }
+.pagamento span::before { content: ''; width: 8px; height: 8px; border-radius: 50%; background: var(--acento); }
+
+/* CENA 8 · Convite (quente, escuro) */
+.convite { display: grid; gap: 104px; background: #2A1B14; color: #FFEBCB; }
+.duvidas { display: grid; gap: 32px; }
+.duvidas__tit { font-size: clamp(28px, 3vw, 40px); }
+.duvidas details { border-bottom: 1px solid rgba(255,235,203,.18); }
+.duvidas summary { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 20px 0; cursor: pointer; list-style: none; }
+.duvidas summary::-webkit-details-marker { display: none; }
+.duvidas h3 { font: 700 18px/1.4 var(--sans); }
+.duvidas details p { padding-bottom: 20px; color: rgba(255,235,203,.78); max-width: 38em; }
+.mais { position: relative; width: 16px; height: 16px; flex-shrink: 0; }
+.mais::before, .mais::after { content: ''; position: absolute; left: 0; top: 7px; width: 16px; height: 2px; background: var(--acento-claro); transition: transform .3s; }
+.mais::after { transform: rotate(90deg); }
+details[open] .mais::after { transform: rotate(0); }
+.final { text-align: center; display: grid; justify-items: center; gap: 24px; }
+.final__tit { font-size: clamp(38px, 6vw, 88px); line-height: 1.05; max-width: 11em; }
+.final .leitura { text-align: center; color: rgba(255,235,203,.82); }
+.convite .rotulo { color: var(--acento-claro); }
+.convite .dest { color: var(--acento-claro); }
+@media (min-width: 960px) { .duvidas { grid-template-columns: .8fr 1.2fr; gap: 64px; } }
+
+/* ---------- rodapé ---------- */
+.rodape { background: var(--pinho); color: #E3CFB4; padding: 64px var(--margem) 104px; font-size: 15px; border-top: 1px solid rgba(255,235,203,.1); }
+.rodape__grade { display: grid; gap: 32px; }
+.rodape__marca { font-family: var(--serif); font-size: 22px; line-height: 1.2; color: #FFEBCB; }
+.rodape h2 { font: 600 13px/1.4 var(--sans); letter-spacing: .14em; text-transform: uppercase; color: var(--acento-claro); margin-bottom: 8px; }
+.rodape address { font-style: normal; }
+.rodape a { color: #FFEBCB; }
+.rodape__base { margin-top: 48px; padding-top: 24px; border-top: 1px solid rgba(255,235,203,.1); display: grid; gap: 4px; color: #B79C80; }
+@media (min-width: 900px) { .rodape__grade { grid-template-columns: 1.3fr 1.2fr .8fr 1fr; } }
+
+@media (prefers-reduced-motion: reduce) {
+    .btn, .depo, .pontos i, .prova__nota { transition: none; }
+}
+
+/* ---------- 404 ---------- */
+.pagina-404 { min-height: 100svh; display: grid; place-content: center; justify-items: center; gap: 16px; text-align: center; padding: 24px; }
+.pagina-404 h1 { font-family: var(--serif); font-size: clamp(36px, 6vw, 64px); }
+.pagina-404 .btn { margin-top: 16px; }
+
+/* Widget de WhatsApp (padrão da agência) */
+.whatsapp-panel[hidden] { display: none; }
+.whatsapp-widget-root {
+    position: fixed;
+    right: 1.5rem;
+    bottom: 1.5rem;
+    z-index: 90;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 1rem;
+    font-family: 'Inter', system-ui, sans-serif;
+}
+
+.whatsapp-float {
+    position: relative;
+    width: 4rem;
+    height: 4rem;
+    border-radius: 50%;
+    border: none;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #fff;
+    background: linear-gradient(145deg, #2ee06a 0%, #25d366 45%, #1da851 100%);
+    box-shadow:
+        0 4px 14px rgba(37, 211, 102, 0.35),
+        0 12px 32px rgba(37, 211, 102, 0.28),
+        inset 0 1px 0 rgba(255, 255, 255, 0.35);
+    transition: transform 0.35s cubic-bezier(0.34, 1.2, 0.64, 1), box-shadow 0.35s ease;
+}
+.whatsapp-float svg {
+    font-size: 2.05rem;
+    line-height: 1;
+    filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.12));
+    transition: transform 0.35s cubic-bezier(0.34, 1.2, 0.64, 1);
+}
+.whatsapp-float__ring {
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    border: 2px solid rgba(37, 211, 102, 0.45);
+    animation: wa-float-pulse 2.4s ease-out infinite;
+    pointer-events: none;
+}
+.whatsapp-float__ring--delay {
+    animation-delay: 1.2s;
+}
+.whatsapp-float:hover {
+    transform: translateY(-4px) scale(1.04);
+    box-shadow:
+        0 8px 20px rgba(37, 211, 102, 0.4),
+        0 18px 40px rgba(37, 211, 102, 0.32),
+        inset 0 1px 0 rgba(255, 255, 255, 0.4);
+}
+.whatsapp-float:focus-visible {
+    outline: 3px solid rgba(198, 61, 71, 0.45);
+    outline-offset: 4px;
+}
+.whatsapp-widget-root--open .whatsapp-float {
+    transform: scale(0.92);
+    box-shadow: 0 4px 16px rgba(37, 211, 102, 0.3);
+}
+.whatsapp-widget-root--open .whatsapp-float__ring {
+    animation: none;
+    opacity: 0;
+}
+.whatsapp-widget-root--open .whatsapp-float svg {
+    transform: scale(0.92);
+}
+
+.whatsapp-panel {
+    position: relative;
+    width: min(24rem, calc(100vw - 2rem));
+    background: #fff;
+    border-radius: 1.25rem;
+    border: 1px solid rgba(226, 232, 240, 0.9);
+    box-shadow:
+        0 4px 6px rgba(10, 15, 28, 0.04),
+        0 24px 56px rgba(10, 15, 28, 0.14),
+        0 0 0 1px rgba(255, 255, 255, 0.6) inset;
+    overflow: hidden;
+    opacity: 0;
+    transform: translateY(16px) scale(0.94);
+    transform-origin: bottom right;
+    transition:
+        opacity 0.32s cubic-bezier(0.22, 1, 0.36, 1),
+        transform 0.38s cubic-bezier(0.34, 1.2, 0.64, 1);
+    pointer-events: none;
+}
+.whatsapp-panel::after {
+    content: '';
+    position: absolute;
+    right: 1.35rem;
+    bottom: -8px;
+    width: 16px;
+    height: 16px;
+    background: #ECE5DD;
+    transform: rotate(45deg);
+    border-radius: 0 0 4px 0;
+    box-shadow: 2px 2px 4px rgba(10, 15, 28, 0.06);
+    opacity: 0;
+    transition: opacity 0.32s ease;
+}
+.whatsapp-panel--open {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    pointer-events: auto;
+}
+.whatsapp-panel--open::after {
+    opacity: 1;
+}
+.whatsapp-panel--open .whatsapp-bubble--in {
+    animation: wa-bubble-in 0.45s cubic-bezier(0.22, 1, 0.36, 1) 0.08s both;
+}
+
+.whatsapp-panel__header {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    padding: 1rem 1.1rem;
+    background: linear-gradient(125deg, #2A1B14 0%, #C63D47 55%, #A92F39 100%);
+    color: #fff;
+    overflow: hidden;
+}
+.whatsapp-panel__header-glow {
+    position: absolute;
+    top: -40%;
+    right: -20%;
+    width: 70%;
+    height: 140%;
+    background: radial-gradient(ellipse, rgba(240, 163, 169, 0.35) 0%, transparent 65%);
+    pointer-events: none;
+}
+.whatsapp-panel__brand {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    min-width: 0;
+    z-index: 1;
+}
+.whatsapp-panel__avatar {
+    position: relative;
+    width: 2.75rem;
+    height: 2.75rem;
+    border-radius: 50%;
+    flex-shrink: 0;
+    background: rgba(255, 255, 255, 0.15);
+    border: 2px solid rgba(255, 255, 255, 0.35);
+    overflow: hidden;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+.whatsapp-panel__avatar img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+.whatsapp-panel__avatar-fallback {
+    display: none;
+    width: 100%;
+    height: 100%;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.1rem;
+    color: #F2A8A0;
+    background: rgba(10, 15, 28, 0.4);
+}
+.whatsapp-panel__meta {
+    min-width: 0;
+}
+.whatsapp-panel__title {
+    font-family: 'Outfit', 'Inter', sans-serif;
+    font-weight: 700;
+    font-size: 1.05rem;
+    line-height: 1.2;
+    margin: 0;
+    letter-spacing: -0.02em;
+}
+.whatsapp-panel__status {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    font-size: 0.72rem;
+    font-weight: 500;
+    color: rgba(255, 255, 255, 0.82);
+    margin: 0.2rem 0 0;
+}
+.whatsapp-panel__status-dot {
+    width: 0.45rem;
+    height: 0.45rem;
+    border-radius: 50%;
+    background: #4ADE80;
+    box-shadow: 0 0 8px rgba(74, 222, 128, 0.8);
+    animation: wa-status-blink 2s ease-in-out infinite;
+}
+.whatsapp-panel__close {
+    position: relative;
+    z-index: 1;
+    width: 2.25rem;
+    height: 2.25rem;
+    border: none;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.12);
+    backdrop-filter: blur(8px);
+    color: #fff;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    font-size: 0.95rem;
+    transition: background 0.25s, transform 0.25s;
+}
+.whatsapp-panel__close:hover {
+    background: rgba(255, 255, 255, 0.22);
+    transform: rotate(90deg);
+}
+
+.whatsapp-panel__chat {
+    background-color: #ECE5DD;
+    background-image:
+        radial-gradient(circle at 1px 1px, rgba(0, 0, 0, 0.04) 1px, transparent 0);
+    background-size: 12px 12px;
+    padding: 1rem 1rem 0;
+}
+.whatsapp-bubble--in {
+    max-width: 92%;
+    margin-bottom: 0.5rem;
+    padding: 0.65rem 0.75rem 0.45rem;
+    background: #fff;
+    border-radius: 0 0.85rem 0.85rem 0.85rem;
+    box-shadow: 0 1px 2px rgba(10, 15, 28, 0.06);
+    position: relative;
+}
+.whatsapp-bubble__name {
+    display: block;
+    font-size: 0.68rem;
+    font-weight: 700;
+    color: #C63D47;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    margin-bottom: 0.25rem;
+}
+.whatsapp-bubble__text {
+    margin: 0;
+    font-size: 0.875rem;
+    line-height: 1.5;
+    color: #1E293B;
+}
+.whatsapp-bubble__time {
+    display: block;
+    text-align: right;
+    font-size: 0.65rem;
+    color: #94A3B8;
+    margin-top: 0.35rem;
+}
+
+.whatsapp-panel__composer {
+    margin: 0 -1rem;
+    padding: 0.85rem 1rem 1rem;
+    background: linear-gradient(180deg, transparent 0%, rgba(255, 255, 255, 0.6) 12%, #fff 28%);
+    border-top: 1px solid rgba(255, 255, 255, 0.8);
+}
+.whatsapp-panel__label {
+    display: block;
+    font-size: 0.7rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: #64748B;
+    margin-bottom: 0.45rem;
+}
+.whatsapp-panel__field {
+    background: #fff;
+    border-radius: 1rem;
+    border: 1px solid #E2E8F0;
+    box-shadow: 0 2px 12px rgba(10, 15, 28, 0.05);
+    transition: border-color 0.25s, box-shadow 0.25s;
+}
+.whatsapp-panel__field:focus-within {
+    border-color: #C63D47;
+    box-shadow: 0 0 0 3px rgba(198, 61, 71, 0.12), 0 4px 16px rgba(198, 61, 71, 0.08);
+}
+.whatsapp-panel__field:has(.whatsapp-panel__input--error) {
+    border-color: #F87171;
+    box-shadow: 0 0 0 3px rgba(248, 113, 113, 0.15);
+}
+.whatsapp-panel__input {
+    width: 100%;
+    resize: none;
+    min-height: 4.5rem;
+    max-height: 9rem;
+    padding: 0.85rem 1rem;
+    border: none;
+    border-radius: 1rem;
+    font-family: inherit;
+    font-size: 0.9rem;
+    line-height: 1.55;
+    color: #2A1B14;
+    background: transparent;
+}
+.whatsapp-panel__input:focus {
+    outline: none;
+}
+.whatsapp-panel__input--error {
+    color: #991B1B;
+}
+.whatsapp-panel__actions {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    margin-top: 0.75rem;
+    flex-wrap: wrap;
+}
+.whatsapp-panel__hint {
+    font-size: 0.68rem;
+    color: #94A3B8;
+    line-height: 1.3;
+}
+.whatsapp-panel__hint kbd {
+    display: inline-block;
+    padding: 0.1rem 0.35rem;
+    border-radius: 0.25rem;
+    background: #F1F5F9;
+    border: 1px solid #E2E8F0;
+    font-size: 0.62rem;
+    font-family: inherit;
+    color: #64748B;
+}
+.whatsapp-panel__send {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.45rem;
+    padding: 0.65rem 1.25rem;
+    border: none;
+    border-radius: 9999px;
+    font-weight: 700;
+    font-size: 0.875rem;
+    color: #fff;
+    cursor: pointer;
+    background: linear-gradient(90deg, #F2A8A0 0%, #C63D47 100%);
+    box-shadow: 0 6px 20px rgba(198, 61, 71, 0.28);
+    transition: transform 0.25s cubic-bezier(0.34, 1.2, 0.64, 1), box-shadow 0.25s, opacity 0.25s;
+    margin-left: auto;
+}
+.whatsapp-panel__send span {
+    letter-spacing: 0.01em;
+}
+.whatsapp-panel__send svg {
+    font-size: 0.8rem;
+    transition: transform 0.25s ease;
+}
+.whatsapp-panel__send:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 28px rgba(198, 61, 71, 0.35);
+}
+.whatsapp-panel__send:hover svg {
+    transform: translate(2px, -2px);
+}
+.whatsapp-panel__send:active {
+    transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .whatsapp-float__ring,
+    .whatsapp-panel__status-dot {
+        animation: none;
+    }
+    .whatsapp-panel,
+    .whatsapp-float,
+    .whatsapp-panel__send {
+        transition-duration: 0.01ms;
+    }
+}
+
+@media (max-width: 480px) {
+    .whatsapp-widget-root {
+        right: 1rem;
+        bottom: 1rem;
+    }
+    .whatsapp-float {
+        width: 3.5rem;
+        height: 3.5rem;
+    }
+    .whatsapp-float svg {
+        font-size: 1.85rem;
+    }
+    .whatsapp-panel__actions {
+        flex-direction: column;
+        align-items: stretch;
+    }
+    .whatsapp-panel__send {
+        width: 100%;
+        margin-left: 0;
+    }
+    .whatsapp-panel__hint {
+        text-align: center;
+    }
+}
+
+@keyframes wa-float-pulse {
+    0% { transform: scale(1); opacity: 0.55; }
+    70% { transform: scale(1.45); opacity: 0; }
+    100% { transform: scale(1.45); opacity: 0; }
+}
+@keyframes wa-status-blink {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.45; }
+}
+@keyframes wa-bubble-in {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* Sem movimento (ou sem JS): as cenas escuras não dependem da troca de fundo pela rolagem */
+.fx-reduzido .convite,
+html:not(.fx-pronto) .convite { background: var(--pinho); color: #FFEBCB; }
+@media (max-width: 359px) { .topo { gap: 12px; } .marca { gap: 8px; font-size: 15px; white-space: nowrap; } .marca__selo { width: 32px; height: 32px; } }
+
+/* ---------- hambúrguer branco ----------
+ * Branco precisa de fundo escuro para aparecer: sombra no ícone, sombra suave no canto da foto
+ * (abertura) e cabeçalho pinho depois que a página rola.
+ */
+.menu-btn, .menu-btn:hover { color: #fff; }
+.menu-btn:hover { color: var(--acento-claro); }
+.menu-btn__barras { filter: drop-shadow(0 1px 2px rgba(42,27,20,.65)) drop-shadow(0 0 8px rgba(42,27,20,.45)); }
+#header::before { content: ''; position: absolute; top: 0; right: 0; width: min(340px, 42vw); height: 180px; background: radial-gradient(ellipse 100% 100% at 100% 0%, rgba(42,27,20,.78) 0%, rgba(42,27,20,.45) 40%, rgba(42,27,20,0) 100%); pointer-events: none; z-index: -1; transition: opacity .3s; }
+#header.scrolled::before { opacity: 0; }
+#header.scrolled { background: color-mix(in srgb, var(--pinho) 94%, transparent); box-shadow: 0 1px 0 rgba(255,235,203,.08); }
+#header.scrolled .topo, #header.scrolled .marca { color: #FFEBCB; }
+#header.scrolled .marca small { color: var(--acento-claro); }
+
+/* ícone e pulso do botão flutuante */
+.whatsapp-float svg, .whatsapp-widget-root--open .whatsapp-float svg { width: 56%; height: 56%; position: relative; }
+.whatsapp-float__ring { border: 0; background: rgba(37,211,102,.55); z-index: -1; animation-duration: 2s; }
+.whatsapp-float__ring--delay { animation-delay: 1s; }
+.whatsapp-float { isolation: auto; }
+@keyframes wa-float-pulse { 0% { transform: scale(1); opacity: .8; } 80%, 100% { transform: scale(1.75); opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .whatsapp-float__ring { animation: none; opacity: 0; } }
+
+/* com a rolagem suave (rolagem.js) ligada, o suave nativo sai para os dois não brigarem */
+html.lenis-ativo { scroll-behavior: auto; }
+.lenis-stopped { overflow: clip; }
+
+/* texto da abertura mais escuro: fica direto sobre a foto */
+.chegada .chegada__sub, .chegada .nota small { color: var(--tinta); }
+
+/* revelações laterais (data-fx="direita"/"esquerda") ficam fora da tela antes de entrar: corta o excesso.
+ * overflow: clip não cria contêiner de rolagem, então position: sticky das cenas fixas continua funcionando. */
+html, main { overflow-x: clip; }

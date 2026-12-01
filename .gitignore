@@ -1,0 +1,7 @@
+node_modules/
+dist/
+assets/css/tailwind-built.css
+apresentacao/
+_versao-*/
+Apresentacao-*.pdf
+verificacao/
